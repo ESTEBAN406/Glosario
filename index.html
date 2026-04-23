@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glosario</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* ENCABEZADO CON LOGO IZQUIERDA */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 5cm;
+      height: 3cm;
+      object-fit: contain;
+      padding: 5px;
+      border-radius: 10px;
+    }
+
+    .title-box {
+      flex: 1;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 0;
+    }
+
+    .sub {
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .controls input,
+    .controls select {
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #334155;
+      color: white;
+      font-size: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #111827;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+      transition: .3s;
+      cursor: pointer;
+      border: 1px solid #374151;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #6366f1;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .more {
+      max-height: 0;
+      overflow: hidden;
+      transition: .4s;
+    }
+
+    .card.active .more {
+      max-height: 400px;
+      margin-top: 12px;
+    }
+
+    .footer {
+      margin-top: 35px;
+      background: #111827;
+      padding: 25px;
+      border-radius: 18px;
+    }
+
+    @media(max-width:700px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .title-box {
+        text-align: center;
+      }
+    }
+
+    /* ===== FOOTER MODERNO ===== */
+#footer{
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  padding: 35px 20px;
+  margin-top: 50px;
+  border-top: 4px solid #3b82f6;
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+}
+
+#footer .copyright{
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+#footer .credits{
+  font-size: 15px;
+  color: #cbd5e1;
+  margin: 6px 0;
+}
+
+#footer a{
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#footer a:hover{
+  color: #ffffff;
+  text-shadow: 0 0 8px #38bdf8;
+}
+
+#footer .container{
+  max-width: 1200px;
+  margin: auto;
+}
+
+@media (max-width:768px){
+  #footer{
+    padding: 25px 15px;
+  }
+
+  #footer .copyright{
+    font-size: 16px;
+  }
+
+  #footer .credits{
+    font-size: 14px;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ENCABEZADO -->
+    <div class="header">
+      <img src="img/Logo1.png" class="logo" alt="Logo">
+
+      <div class="title-box">
+        <h1>Glosario</h1>
+        <p class="sub">Alfabetización Digital y Ciudadanía Digital</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Buscar término...">
+      <select id="filter">
+        <option value="Todos">Todas las categorías</option>
+        <option>Base</option>
+        <option>Seguridad</option>
+        <option>Convivencia</option>
+        <option>Información</option>
+        <option>Inclusión</option>
+        <option>Legal</option>
+        <option>Perfil</option>
+      </select>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="footer">
+      <h2>Conclusión</h2>
+      <p>
+        El dominio de estos conceptos nos permite aprovechar la tecnología de manera segura, ética y eficiente en la
+        vida académica, laboral y social.
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+
+    const data = [
+
+      ['Alfabetización Digital', 'Base', 'Capacidad de usar herramientas tecnológicas eficientemente.', 'Computadoras, internet, software.', 'Esencial para estudiar y trabajar.', 'img/1.avif'],
+
+      ['Ciudadanía Digital', 'Convivencia', 'Uso responsable y ético de internet.', 'Respeto en redes sociales.', 'Promueve convivencia sana.', 'img/2.webp'],
+
+      ['Huella Digital', 'Seguridad', 'Rastro de información dejado en internet.', 'Publicaciones y búsquedas.', 'Afecta reputación.', 'img/3.jpg'],
+
+      ['Ciberseguridad', 'Seguridad', 'Protección de sistemas y datos.', 'Antivirus y contraseñas seguras.', 'Previene ataques.', 'img/4.jpg'],
+
+      ['Privacidad Digital', 'Seguridad', 'Control de datos personales.', 'Configuración de privacidad.', 'Protege identidad.', 'img/5.jpg'],
+
+      ['Netiqueta', 'Convivencia', 'Normas de comportamiento online.', 'Foros, chats, correos.', 'Mejora comunicación.', 'img/6.jpg'],
+
+      ['Fake News', 'Información', 'Noticias falsas en internet.', 'Mensajes virales.', 'Evita desinformación.', 'img/7.png'],
+
+      ['Pensamiento Crítico Digital', 'Información', 'Evaluar información digital.', 'Verificación de fuentes.', 'Ayuda decisiones.', 'img/8.jpg'],
+
+      ['Identidad Digital', 'Perfil', 'Imagen proyectada en internet.', 'Perfiles profesionales.', 'Impacta oportunidades.', 'img/9.jpg'],
+
+      ['Competencia Digital', 'Base', 'Habilidades tecnológicas necesarias.', 'Ofimática y plataformas.', 'Clave laboral.', 'img/10.png'],
+
+      ['Phishing', 'Seguridad', 'Fraude para robar datos.', 'Correos falsos.', 'Evita estafas.', 'img/11.jpg'],
+
+      ['Ciberacoso', 'Convivencia', 'Acoso por medios digitales.', 'Redes y chats.', 'Afecta bienestar.', 'img/12.jpg'],
+
+      ['Derechos Digitales', 'Legal', 'Derechos en entorno digital.', 'Privacidad y libertad.', 'Garantizan protección.', 'img/13.jpg'],
+
+      ['Acceso Digital', 'Inclusión', 'Posibilidad de usar tecnología.', 'Internet y dispositivos.', 'Favorece inclusión.', 'img/14.jpg'],
+
+      ['Brecha Digital', 'Inclusión', 'Desigualdad tecnológica.', 'Zona rural y urbana.', 'Reto global.', 'img/15.jpg']
+
+    ];
+
+    const cards = document.getElementById("cards");
+
+    function render() {
+
+      const q = document.getElementById("search").value.toLowerCase();
+      const f = document.getElementById("filter").value;
+
+      cards.innerHTML = "";
+
+      data.filter(t =>
+        (f === "Todos" || t[1] === f) &&
+        t[0].toLowerCase().includes(q)
+      ).forEach(t => {
+
+        const div = document.createElement("div");
+        div.className = "card";
+
+        div.innerHTML = `
+<img src="${t[5]}" alt="${t[0]}">
+
+<div class="content">
+<h3>${t[0]}</h3>
+<span class="badge">${t[1]}</span>
+
+<div class="more">
+<p><b>Significado:</b> ${t[2]}</p>
+<p><b>Aplicaciones:</b> ${t[3]}</p>
+<p><b>Relevancia:</b> ${t[4]}</p>
+</div>
+</div>
+`;
+
+        div.onclick = () => div.classList.toggle("active");
+
+        cards.appendChild(div);
+
+      });
+
+    }
+
+    document.getElementById("search").oninput = render;
+    document.getElementById("filter").onchange = render;
+
+    render();
+
+  </script>
+
+</body>
+
+<footer id="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 text-center">
+
+        <div class="copyright">
+          Copyright &copy; 2026 Esteban Maiguashca.
+        </div>
+
+        <div class="credits">
+          Reservados todos los derechos por
+          <a href="https://github.com/ESTEBAN406" target="_blank">Esteban Maiguashca</a>.
+        </div>
+
+        <div class="credits">
+          Desarrollado por Esteban Maiguashca.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+ 
+
+<!-- BOTÓN VOLVER ARRIBA CON FLECHITA -->
+<a href="#" class="back-to-top" id="backToTop">
+  ↑
+</a>
+
+<style>
+.back-to-top{
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg,#2563eb,#1d4ed8);
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 55px;
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: .35s ease;
+  z-index: 999;
+}
+
+.back-to-top:hover{
+  transform: translateY(-5px) scale(1.08);
+  background: linear-gradient(135deg,#3b82f6,#2563eb);
+  color: white;
+}
+
+.back-to-top.show{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media(max-width:768px){
+  .back-to-top{
+    width:48px;
+    height:48px;
+    line-height:48px;
+    font-size:24px;
+    right:15px;
+    bottom:15px;
+  }
+}
+</style>
+
+<script>
+const btn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function(){
+  if(window.scrollY > 250){
+    btn.classList.add("show");
+  }else{
+    btn.classList.remove("show");
+  }
+});
+
+btn.addEventListener("click", function(e){
+  e.preventDefault();
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+});
+</script>
+</html>
